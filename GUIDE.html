@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VibeKit — первый проект</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#142e28;font:17px/1.53 "Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:32px 6% 80px}header,section,footer{border-bottom:1px solid #bec9c1;padding:26px 0}header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}strong,button{font-weight:650}header strong{font-size:24px;letter-spacing:-.7px}small,footer{font-size:14px}h1{font:normal clamp(48px,7vw,80px)/1.02 Georgia,serif;letter-spacing:-.04em;margin:48px 0 25px}h2{font-size:24px;line-height:1.2;margin:0 0 12px}p{margin:8px 0 14px}a{color:#00604f;text-underline-offset:3px}section{display:grid;grid-template-columns:58px 1fr;gap:14px}.step{color:#00725c;font-weight:650;letter-spacing:1px}code{font:600 .92em Consolas,monospace;overflow-wrap:anywhere}blockquote{margin:14px 0;padding:24px;background:#dcece1;border-left:4px solid #00604f}button{background:#144d3d;color:white;padding:11px 20px;font-size:16px;border:0;border-radius:6px;cursor:pointer}button:hover{background:#00604f}details{margin:20px 0}summary{cursor:pointer;font-weight:600}svg{vertical-align:middle;margin-right:8px}@media(max-width:500px){section{display:block}.step{display:block;margin-bottom:12px}blockquote{padding:14px}}
+</style>
+<main>
+<header><strong><svg width="32" height="32" aria-hidden="true" viewBox="0 0 32 32"><path fill="#076553" d="M0 5h9l7 14L23 5h9L19 28h-6Z"/><circle fill="#cd591c" cx="16" cy="6" r="3"/></svg>VibeKit</strong><small>Windows · Codex и Claude Code</small></header>
+<h1>Ваш первый проект</h1>
+<p>Опишите идею своими словами. Агент напишет код, запустит проект на компьютере и покажет, где его посмотреть.</p>
+<section><span class="step">01</span><div><h2>Подготовьте компьютер</h2>
+<p>Распакуйте ZIP целиком. В папке VibeKit дважды нажмите <code>START.cmd</code>. Если Windows скрывает расширения, файл называется START. Введите <b>1</b>, чтобы начать установку. После запроса на перезагрузку снова откройте START.</p>
+<p>Выберите <a href="https://developers.openai.com/codex/app/windows/">Codex</a> или <a href="https://claude.com/download">Claude</a> и войдите в аккаунт. В Claude нужна вкладка <b>Code</b>. На странице <a href="https://lite.ego.app/">Ego Lite</a> скачайте и запустите браузер для Windows, пройдите первый запуск. Импорт личных данных не нужен.</p>
+<p>В открывшейся панели Coolify сразу создайте администратора. Закройте и заново откройте приложение агента. Проверка установки — <code>CHECK.cmd</code>.</p></div></section>
+<section><span class="step">02</span><div><h2>Выберите, что хотите создать</h2>
+<p>Дважды нажмите <code>NEW.cmd</code>. Выберите номер: магазин, сервис с тарифами, лендинг, админка, бот или мини-приложение. Откроется папка нового проекта. Скопируйте её адрес из Проводника.</p>
+<p>В Codex или Claude Code выберите локальную работу → «Открыть папку» и укажите <b>папку нового проекта</b>. Чтобы продолжить завтра, откройте её же.</p></div></section>
+<section><span class="step">03</span><div><h2>Скажите агенту, что нужно</h2>
+<p>Замените пример своим описанием или скопируйте его целиком.</p>
+<blockquote id="prompt">Используй VibeKit. Замени демо магазином авторской керамики. Хочу каталог с фото, корзину, выбор доставки и оформление заказа. Покупатели в России. Начни с локальной версии без реальных платежей, проверь с телефона и компьютера и открой мне результат. Сохраняй изменения в Git. Перед публикацией и расходами спроси меня.</blockquote>
+<button id="copy">Скопировать пример</button><span id="status" role="status"></span>
+<p>Дальше пишите, как человеку: «Покажи сайт», «Сделай текст крупнее», «Что изменилось со вчера?», «Подготовь к публикации и назови стоимость».</p></div></section>
+<section><span class="step">04</span><div><h2>Когда будете готовы к запуску</h2>
+<p>Скажите: «Предложи сервер для моей аудитории, объясни расходы и подготовь публикацию через Coolify». Если Cloudflare не подходит, агент подберёт другую защиту.</p>
+<p><code>COOLIFY.cmd</code> запускает и открывает панель. В <b>Servers</b> находятся подключённые серверы, в <b>Projects</b> — приложения, в <b>Deployments</b> — история запусков, в <b>Logs</b> — сообщения об ошибках. Можно просто сказать: «Открой Coolify и проверь мой проект».</p>
+<p>Пароли и ключи вводите в соответствующую панель или локальный файл, а не в чат. Авторизацию Cloudflare подтвердите в браузере только когда она понадобится.</p></div></section>
+<details><summary>Что делать, если что-то не запускается?</summary><p>Откройте CHECK.cmd. Скопируйте агенту текст ошибки без личных данных и напишите: «Проверь установку VibeKit на Windows, поправь и запусти проект. Мои данные сохрани». После перезагрузки компьютера панель запустится сама. Если нужно — откройте COOLIFY.cmd.</p></details>
+<details><summary>Где хранятся мои проекты?</summary><p>Проводник → введите <code>%USERPROFILE%\VibeProjects</code>. Каждая папка — отдельный проект. История Git хранится рядом с кодом. Для резервной копии попросите агента подключить приватный репозиторий и отдельно настроить копии базы данных.</p></details>
+<footer><a href="http://127.0.0.1:8787/">Открыть локальный сайт</a><a href="http://127.0.0.1:8000/">Открыть Coolify</a><a href="README.md">Техническая памятка</a></footer>
+</main>
+<script>
+document.getElementById("copy").onclick=async()=>{
+  const prompt=document.getElementById("prompt"), status=document.getElementById("status");
+  try {await navigator.clipboard.writeText(prompt.innerText);status.innerText=" Скопировано"}
+  catch {const r=document.createRange();r.selectNodeContents(prompt);const s=getSelection();s.removeAllRanges();s.addRange(r);status.innerText=" Нажмите Ctrl+C"}
+}
+</script>
+</html>
