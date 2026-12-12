@@ -22,7 +22,7 @@ cpSync(join(import.meta.dirname,'assets'),cwd,{recursive:true,filter:f=>!skip.in
 const hex=()=>randomBytes(24).toString('hex')
 const env=readFileSync(join(cwd,'.env.example'),'utf8').replace('DB_ROOT=',`DB_ROOT=${hex()}`).replace('DB_APP=',`DB_APP=${hex()}`).replace('PROFILE=shop',`PROFILE=${kind}`)
 writeFileSync(join(cwd,'.env'),env,{flag:'wx',mode:0o600})
-const rules=`Профиль: ${kind}. Читай vk-build и vk-check. Фронт только TypeScript strict. Перед изменениями API обнови модели, после — node contract.mjs. Каждый фикс сохраняй отдельным локальным коммитом. Не публикуй демо как готовый продукт.\n`
+const rules=`Профиль: ${kind}. Читай vibe-build и vibe-check. Фронт только TypeScript strict. Перед изменениями API обнови модели, после — node contract.mjs. Каждый фикс сохраняй отдельным локальным коммитом. Не публикуй демо как готовый продукт.\n`
 for(const name of ['AGENTS.md','CLAUDE.md']) writeFileSync(join(cwd,name),rules)
 git('check-ignore','.env')
 git('add','--','.')

@@ -1,5 +1,5 @@
 ---
-name: vk-edge
+name: vibe-edge
 description: Выбор инфраструктуры РФ, СНГ или мира, домен, Cloudflare MCP, DNS/CDN, защита от ботов, WAF, DDoS, Turnstile, аналоги Cloudflare и отказоустойчивость.
 ---
 

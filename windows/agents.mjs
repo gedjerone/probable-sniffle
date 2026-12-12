@@ -37,7 +37,7 @@ if (action==='install') {
       save(dest,bytes)
     }))
     names.push('openrouter-models')
-  } catch { console.warn('GitHub недоступен: используем встроенный vk-openrouter.') }
+  } catch { console.warn('GitHub недоступен: используем встроенный vibe-openrouter.') }
 } else names.push('openrouter-models')
 
 for (const [app,config,dir,rule] of agents) {

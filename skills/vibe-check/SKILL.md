@@ -1,11 +1,11 @@
 ---
-name: vk-check
+name: vibe-check
 description: Проверка безопасности и работоспособности, ревью, отладка, регрессии, автотесты и приёмка перед коммитом или публикацией. Используй также при завершении любой фичи.
 ---
 
 Начни с пользовательского пути и самого дорогого отказа: чужие данные, потеря заказа, дубли или деньги. Воспроизведи сбой в своей тестовой среде, исправь причину, повтори. Не маскируй ошибки отключением проверки. Не делай реальные рассылки/списания.
 
-**Сервер.** В `api`: `uv sync --locked`, `uv run pytest -q`. Для интеграционных тестов подними одноразовые PostgreSQL и Redis с отдельными volumes без публичных портов или с временной привязкой к loopback. Установи DATABASE_URL (postgresql+psycopg), REDIS_URL только на них, `uv run alembic upgrade head`, `VK_TEST_DB=disposable` в окружении, затем pytest. Тест доставляет все pending outbox — никогда на живой БД. Пропущенный тест не засчитывай. Прогони генерацию OpenAPI из корня и проверку diff (vk-api).
+**Сервер.** В `api`: `uv sync --locked`, `uv run pytest -q`. Для интеграционных тестов подними одноразовые PostgreSQL и Redis с отдельными volumes без публичных портов или с временной привязкой к loopback. Установи DATABASE_URL (postgresql+psycopg), REDIS_URL только на них, `uv run alembic upgrade head`, `VIBE_TEST_DB=disposable` в окружении, затем pytest. Тест доставляет все pending outbox — никогда на живой БД. Пропущенный тест не засчитывай. Прогони генерацию OpenAPI из корня и проверку diff (vibe-api).
 
 **UI.** В web: `pnpm.cmd install --frozen-lockfile`, `pnpm.cmd check`, `pnpm.cmd build`. Адаптируй `tests/smoke.spec.ts` под продукт. `pnpm.cmd exec playwright install chromium`, `pnpm.cmd test` при работающем проекте (TEST_URL). Тестируй загрузку, ключевое действие, повтор, ошибку и возврат назад.
 

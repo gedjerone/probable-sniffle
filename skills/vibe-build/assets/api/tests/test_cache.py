@@ -3,7 +3,7 @@ import pytest
 import catalog
 
 
-@pytest.mark.skipif(os.getenv("VK_TEST_DB") != "disposable" or not catalog.shared,
+@pytest.mark.skipif(os.getenv("VIBE_TEST_DB") != "disposable" or not catalog.shared,
                     reason="requires scratch DB + Redis")
 def test_cache_hierarchy():
     catalog.invalidate_catalog()

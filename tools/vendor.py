@@ -21,7 +21,7 @@ def fetch(item):
 for repo, sha, directory, license_file in sources:
     tree = json.load(urlopen(f"https://api.github.com/repos/{repo}/git/trees/{sha}?recursive=1"))
     base = f"https://raw.githubusercontent.com/{repo}/{sha}/"
-    target = Path("skills") / ("vk-design/impeccable" if repo.startswith("pbakaus") else Path(directory).name)
+    target = Path("skills") / ("vibe-design/impeccable" if repo.startswith("pbakaus") else Path(directory).name)
     jobs = [(target / license_file, base + license_file)]
     for item in tree["tree"]:
         path = item["path"]

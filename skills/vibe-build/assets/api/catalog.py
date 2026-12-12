@@ -18,7 +18,7 @@ class Item(BaseModel):
 
 
 items = TypeAdapter(list[Item])
-key = "vk:v1:catalog:public:ru:RUB"
+key = "vibe:v1:catalog:public:ru:RUB"
 local = TTLCache(maxsize=32, ttl=3)
 lock = Lock()
 shared = Redis.from_url(os.environ["REDIS_URL"], socket_connect_timeout=0.25,

@@ -9,7 +9,7 @@ from sqlalchemy import text
 from db import engine, once, Conflict, deliver_one
 from payments import Callback, accept
 
-pytestmark = pytest.mark.skipif(os.getenv("VK_TEST_DB") != "disposable", reason="requires scratch DB")
+pytestmark = pytest.mark.skipif(os.getenv("VIBE_TEST_DB") != "disposable", reason="requires scratch DB")
 
 
 def test_collision_and_retry():
