@@ -1,0 +1,12 @@
+{
+  "README.md": "ea0e8690e77ccd49f580d3c29d2194af602fc59b",
+  "SKILL.md": "31b9b85d4d7a3994f4740776e54ff72bccd7da44",
+  "scripts/compare-models.ts": "e03c1ecc21e6e05dad8891615d2121ce69517064",
+  "scripts/get-endpoints.ts": "acabf836e2903363f101c582a628dad811fdaab3",
+  "scripts/lib.ts": "9218e55b51b1e89e071cdb4f8c607cf619aae90b",
+  "scripts/list-models.ts": "acb7efcc6ecb044f506b17a2b3bc50ae7e831a3b",
+  "scripts/package-lock.json": "7ae03e1f3eaf770d1fd1eb4358343a63b7bd2b9a",
+  "scripts/package.json": "dd44a74583d85d77d2cab37f5df29064997c40a6",
+  "scripts/resolve-model.ts": "52adc8d239fbe5062e27d7fce40546f38af17998",
+  "scripts/search-models.ts": "e6181bc54d1df111a3f0c5897cff524f3b017c33"
+}

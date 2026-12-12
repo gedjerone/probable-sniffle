@@ -1,0 +1,1 @@
+https://github.com/vercel/next.js/tree/cbaa5aab2ad66fb2f6a9494a787fc919f2cbb673/skills/next-cache-components-optimizer

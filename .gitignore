@@ -1,0 +1,14 @@
+.test/
+*.zip
+*.sha256
+**/__pycache__/
+**/.venv/
+**/node_modules/
+**/.next/
+**/.pytest_cache/
+**/.env
+**/.env.*
+!**/.env.example
+**/*.tsbuildinfo
+**/.DS_Store
+*-workspace/
