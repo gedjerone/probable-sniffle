@@ -1,0 +1,78 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: product
+      POSTGRES_PASSWORD: ${DB_ROOT:?set DB_ROOT}
+      APP_PASSWORD: ${DB_APP:?set DB_APP}
+    networks: [private]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "product"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    networks: [private]
+    command: ["redis-server","--maxmemory","64mb","--maxmemory-policy","allkeys-lru","--save","","--appendonly","no"]
+    restart: unless-stopped
+  migrate:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${DB_ROOT}@db/product
+    networks: [private]
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["alembic","upgrade","head"]
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql+psycopg://product_app:${DB_APP}@db/product
+      REDIS_URL: redis://redis:6379/0
+      BOT_TOKEN: ${BOT_TOKEN:-}
+    networks: [private, default]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_started}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+  bot:
+    profiles: [telegram]
+    build: ./api
+    command: ["python","bot.py"]
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      MINI_URL: ${MINI_URL:-}
+    restart: unless-stopped
+  web:
+    build: ./web
+    environment:
+      PROFILE: ${PROFILE:-shop}
+      INTERNAL_API: http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+  edge:
+    image: caddy:2
+    environment:
+      SITE: ${SITE:-:8080}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on: [web]
+    expose: ["8080"]
+    restart: unless-stopped
+volumes:
+  postgres:
+  certificates:
+networks:
+  private:
+    internal: true

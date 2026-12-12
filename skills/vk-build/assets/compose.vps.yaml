@@ -1,0 +1,5 @@
+services:
+  edge:
+    environment:
+      SITE: ${PUBLIC_DOMAIN:?set PUBLIC_DOMAIN}
+    ports: ["80:80", "443:443", "443:443/udp"]

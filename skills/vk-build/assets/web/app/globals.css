@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--primary);
+}
+:root {
+  --background:#faf9f3; --foreground:#15281d; --primary:#144732; --primary-foreground:#fff;
+  --border:#d4d7ce; --muted:#efeee5; --muted-foreground:#515d53; --radius:.45rem;
+}
+body { background:var(--background); color:var(--foreground); font-family:Arial,sans-serif }
+button { cursor:pointer }
+:focus-visible { outline:3px solid #a35416; outline-offset:4px }
