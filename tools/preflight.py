@@ -49,6 +49,28 @@ with tempfile.TemporaryDirectory(dir=tmp_base) as tmp:
         assert json.loads((cwd/"openapi.json").read_text())["paths"]["/api/items"]
         assert (cwd/"api/migrations/versions/001_start.py").exists()
         assert subprocess.run([node,script,kind,cwd],cwd=root,env=env,stderr=subprocess.PIPE).returncode
+    audit=root/"audit"
+    audit.mkdir()
+    inventory=claude/"skills/re-build/inventory.mjs"
+    subprocess.run([node,inventory,"init",root/"shop"],cwd=audit,check=True)
+    data=audit/"rebuild"
+    files=json.loads((data/"files.json").read_text())
+    assert "api/main.py" in files and "web/app/page.tsx" in files and ".env" not in files
+    entry=dict(id="F1",feature="catalog",priority="P0",source="works",observation="3 items",
+               decision="keep",target="catalog",acceptance="3 items",status="pending",evidence="")
+    def check(expected):
+        (data/"parity.json").write_text(json.dumps([entry]))
+        result=subprocess.run([node,inventory,"check"],cwd=audit,capture_output=True)
+        assert result.returncode==expected, result.stderr
+    check(1)
+    entry.update(status="passed",evidence="../shop/.env")
+    check(1)
+    entry.update(evidence="rebuild/RELEASE.md")
+    check(0)
+    entry.update(status="waived",decision="retire")
+    check(1)
+    entry.update(approval="approved in fixture")
+    check(0)
     install("remove")
     assert (codex/"AGENTS.md").read_text()=="local rules\n"
     assert owned.read_text()=="custom"
