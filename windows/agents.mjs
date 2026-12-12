@@ -73,7 +73,7 @@ for (const [app,config,dir,rule] of agents) {
       if (mcp.error || run(app,args).status!==0) console.warn(`${app}: MCP не установлен. Повторите START.cmd после установки CLI.`)
       else save(flag,endpoint)
     } else if (!mcp.stdout.includes(endpoint)) console.warn(`${app}: сохранён имеющийся MCP cloudflare, проверьте адрес.`)
-    const rtk=run('rtk',['init','-g','--agent',app,'--auto-patch'])
+    const rtk=run('rtk',app==='codex'?['init','-g','--codex']:['init','-g','--auto-patch'])
     if (rtk.status!==0) console.warn(`RTK для ${app}: не настроен. Проверьте rtk init --help.`)
   } else {
     if (current!==clean) save(file,clean)

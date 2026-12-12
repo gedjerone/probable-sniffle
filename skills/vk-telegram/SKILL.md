@@ -1,0 +1,14 @@
+---
+name: vk-telegram
+description: Боты Telegram, aiogram, Telegram Login / OIDC, WebApp или Mini App, Stars, BotFather, подписки в боте, проверка запуска и платежей.
+---
+
+Начни с https://t.me/BotFather → `/newbot`. Владелец вводит токен в секрет `BOT_TOKEN`. Не печатай URL с токеном в логах. Для Mini App настрой HTTPS URL и меню, в проекте `MINI_URL`. Пример `api/bot.py` в vk-build. Один бот на окружение.
+
+**Бот.** Python aiogram 3. Одна реплика long polling в разработке, для публичного сервиса HTTPS webhook FastAPI с `secret_token`, сверяй `X-Telegram-Bot-Api-Secret-Token` независимо от токена бота. Не смешивай режимы. Никогда не теряй pending updates при переключении. До 2xx надёжно запиши `(bot_id,update_id)` и задание; длительное делай вне обработчика. В callback_query сверяй права, актуальность и chat, отвечай быстро. FSM — с TTL и ключом bot/chat/user, деньги в БД. Ограничивай рассылки, учитывай 429 retry_after и блокировки. Экранируй пользовательский текст.
+
+**Вход на сайте.** Для нового входа Telegram Login OIDC: https://core.telegram.org/bots/telegram-login . Зарегистрируй точные разрешённые origins и redirect URI. Authorization Code + PKCE S256, одноразовые state и nonce в серверной сессии. Обмен кода выполняй только на сервере. Discovery фиксированный https://oauth.telegram.org/.well-known/openid-configuration . Проверяй подпись ID token по доверенным JWKS с разрешённым алгоритмом, issuer, audience=client_id, expiration, iat, nonce. Идентификатор — пара issuer/sub, не username. Не связывай аккаунты без повторного подтверждения. Ротируй session id, cookie HttpOnly/Secure, SameSite по контексту, защита от CSRF. Для legacy widget отдельный протокол.
+
+**Mini App.** https://core.telegram.org/bots/webapps . Телефон и веб-клиент, светлая/тёмная тема, safe area, viewportStableHeight, BackButton, ready и fallback вне Telegram. Получи сырую `initData`, POST на свой API, не в URL. Проверяй подпись библиотекой aiogram `safe_parse_webapp_init_data` с правильным токеном, свежесть auth_date, user, при обмене на сессию однократность по проверенному hash до истечения окна. `initDataUnsafe` не авторизация. Пример `/api/telegram/viewer` только показывает имя, не выдаёт сессию. Проверь подмену, повтор и протухшие данные.
+
+**Платежи.** Цифровые товары внутри Telegram — https://core.telegram.org/bots/payments-stars : XTR, целые Stars, один LabeledPrice, пустой provider_token. На pre_checkout_query за 10 секунд проверь владельца, invoice_payload, валюту, актуальную цену и наличие; выдавай только после successful_payment с уникальным telegram_payment_charge_id через vk-api, не по pre-checkout. Предусмотри /paysupport, возврат refundStarPayment и сверку подписок. Физические товары — https://core.telegram.org/bots/payments ; не предполагай, что Platega поддерживается как встроенный провайдер. Отдельный сайт — vk-platega. Bot API: https://core.telegram.org/bots/api .

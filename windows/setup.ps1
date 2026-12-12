@@ -11,6 +11,16 @@ $packages=[ordered]@{
 function Refresh-Path {
     $env:Path=[Environment]::GetEnvironmentVariable("Path","Machine")+';'+[Environment]::GetEnvironmentVariable("Path","User")+';'+$env:Path
 }
+function Test-Ego {
+    if (!(Get-Command ego-browser -ErrorAction SilentlyContinue)) {
+        Write-Warning 'Ego Lite: не найден. После первого запуска закройте и снова откройте приложения.'
+        return
+    }
+    & ego-browser nodejs -e "console.log('ego-browser ready')"
+    if ($LASTEXITCODE) {Write-Warning 'Завершите первый запуск Ego Lite.'; return}
+    & ego-browser skill | Out-Null
+    if ($LASTEXITCODE) {Write-Warning 'Проверьте версию Ego Lite.'}
+}
 function Run-Node([string]$Action) {
     & node "$root\windows\agents.mjs" $Action
     if ($LASTEXITCODE) {throw "Ошибка настройки агентов. Смотрите сообщение выше."}
@@ -21,6 +31,7 @@ if ($Mode -eq 'Check') {
         else {Write-Warning "Не найден: $tool"}
     }
     if (Get-Command node -ErrorAction SilentlyContinue) {Run-Node check}
+    Test-Ego
     if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {wsl.exe -l -v}
     try { Invoke-WebRequest http://127.0.0.1:8000 -UseBasicParsing -TimeoutSec 4 | Out-Null; Write-Host "Порт панели отвечает" }
     catch {Write-Warning "Панель не ответила. Запустите COOLIFY.cmd."}
@@ -37,7 +48,7 @@ if ($Mode -eq 'Skills') {Run-Node install; exit}
 Write-Host @'
 VibeKit для Windows. Нужны интернет, виртуализация и около 25 ГБ свободного места.
 Установим Git, Node, uv, Codex CLI, Claude Code, RTK и навыки для обеих программ.
-Настроим Cloudflare MCP, локальную Ubuntu WSL2, Docker и Coolify с автозапуском.
+Настроим Cloudflare MCP, Ubuntu WSL2, Docker и Coolify с автозапуском. Откроем загрузку Ego Lite.
 Могут появиться запросы Windows на установку. Для продолжения введите 1.
 '@
 if ((Read-Host 'Продолжить?') -ne '1') {exit}
@@ -59,6 +70,14 @@ if (!(Get-Command node -ErrorAction SilentlyContinue) -or [int](& node -p 'proce
 }
 if (!(Get-Command git -ErrorAction SilentlyContinue)) {throw 'Нужен Git: https://git-scm.com/download/win'}
 Run-Node install
+if (!(Get-Command ego-browser -ErrorAction SilentlyContinue)) {
+    Start-Process 'https://lite.ego.app/'
+    Write-Host 'Скачайте Ego Lite для Windows и запустите установщик. Откройте браузер и завершите первый запуск.'
+    if ((Read-Host '1 — готово, Enter — проверю позже через CHECK.cmd') -eq '1') {
+        Refresh-Path
+        Test-Ego
+    }
+}
 if (Get-Command uv -ErrorAction SilentlyContinue) {
     & uv python install 3.13
 }
