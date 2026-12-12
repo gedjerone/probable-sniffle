@@ -1,0 +1,26 @@
+name: Windows package
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate scripts in Windows PowerShell
+        shell: powershell
+        run: |
+          Get-ChildItem windows/*.ps1 | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$null,[ref]$errors)
+            if ($errors) { $errors; exit 1 }
+          }
+          git archive --format=zip --prefix=VibeKit/ HEAD -o VibeKit-Windows.zip
+      - name: Check both skill targets and generate all six projects in isolation
+        run: python -X utf8 tools/preflight.py VibeKit-Windows.zip

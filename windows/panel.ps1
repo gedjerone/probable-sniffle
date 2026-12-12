@@ -19,8 +19,13 @@ if (!(Registered)) {
     if (!(Get-Command wsl.exe -ErrorAction SilentlyContinue)) {throw 'Установите WSL: https://aka.ms/wslinstall'}
     & wsl.exe --status
     if ($LASTEXITCODE) {
-        Start-Process wsl.exe -Verb RunAs -ArgumentList '--install --no-distribution' -Wait
-        throw 'Перезагрузите компьютер и ещё раз запустите START.cmd. Если WSL не включился: https://aka.ms/wslinstall'
+        $proc=Start-Process wsl.exe -Verb RunAs -ArgumentList '--install --no-distribution' -Wait -PassThru
+        if ($proc.ExitCode -notin @(0,3010,1641)) {throw "WSL не установлена, код $($proc.ExitCode). https://aka.ms/wslinstall"}
+        & wsl.exe --status
+        if ($LASTEXITCODE -or $proc.ExitCode -ne 0) {
+            Write-Host 'VIBEKIT_WINDOWS=reboot'
+            throw 'Перезагрузите компьютер, затем скажите агенту «Продолжи установку VibeKit».'
+        }
     }
     $url='https://raw.githubusercontent.com/microsoft/WSL/master/distributions/DistributionInfo.json'
     $manifest=Invoke-RestMethod $url

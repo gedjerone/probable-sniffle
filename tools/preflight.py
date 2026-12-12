@@ -9,7 +9,9 @@ import shutil
 import zipfile
 
 node = shutil.which("node")
-with tempfile.TemporaryDirectory(dir=Path(".test").resolve()) as tmp:
+tmp_base = Path(os.environ.get("RUNNER_TEMP",".test")).resolve()
+tmp_base.mkdir(parents=True,exist_ok=True)
+with tempfile.TemporaryDirectory(dir=tmp_base) as tmp:
     root = Path(tmp)
     home = root / "Дом"
     kit = root / "VibeKit"
@@ -24,7 +26,7 @@ with tempfile.TemporaryDirectory(dir=Path(".test").resolve()) as tmp:
                CLAUDE_CONFIG_DIR=str(claude), GIT_CEILING_DIRECTORIES=str(root))
     for path in [codex, claude]:
         path.mkdir(parents=True)
-    (codex/"AGENTS.md").write_text("local rules\n")
+    (codex/"AGENTS.md").write_bytes(b"local rules\n")
     owned = claude/"skills/shadcn/SKILL.md"
     owned.parent.mkdir(parents=True)
     owned.write_text("custom")
