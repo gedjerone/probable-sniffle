@@ -36,6 +36,7 @@ if ($Mode -eq 'Check') {
     try { Invoke-WebRequest http://127.0.0.1:8000 -UseBasicParsing -TimeoutSec 4 | Out-Null; Write-Host "Порт панели отвечает" }
     catch {Write-Warning "Панель не ответила. Запустите COOLIFY.cmd."}
     Write-Host "Автозапуск: $(Test-Path $startup)"
+    if (Get-Command pnpm.cmd -ErrorAction SilentlyContinue) { & pnpm.cmd --version } else {Write-Warning 'pnpm: не найден'}
     exit
 }
 if ($Mode -eq 'Remove') {
@@ -96,4 +97,4 @@ $shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut($startup)
 $shortcut.TargetPath="$PSHOME\powershell.exe"
 $shortcut.Arguments="-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$local\bin\panel.ps1`""
 $shortcut.Save()
-Write-Host 'Для проекта откройте в Codex или Claude Code новую пустую папку в VibeProjects. Инструкция: README.md'
+Write-Host 'Для нового проекта дважды нажмите NEW.cmd. Инструкция: GUIDE.html'

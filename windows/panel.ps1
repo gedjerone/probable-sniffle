@@ -55,6 +55,9 @@ if ($LASTEXITCODE) {
 }
 if ($Install) {Linux install}
 Linux start
+try {
+    Invoke-WebRequest 'http://127.0.0.1:8000' -UseBasicParsing -TimeoutSec 10 | Out-Null
+} catch {throw 'Coolify запущен в Ubuntu, но недоступен из Windows. Проверьте порт 8000 и localhostForwarding в настройках WSL.'}
 if ($Open) {
     Write-Host 'Coolify: создайте первый аккаунт администратора прямо сейчас. Сохраните пароль в менеджере паролей.'
     Start-Process 'http://127.0.0.1:8000'

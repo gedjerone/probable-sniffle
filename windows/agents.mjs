@@ -45,6 +45,7 @@ for (const [app,config,dir,rule] of agents) {
   const current=existsSync(file)?readFileSync(file,'utf8'):''
   const owned=n=>existsSync(join(dir,'skills',n,marker))
   const mcp=run(app,['mcp','get','cloudflare'])
+  let extras=true
   const flag=join(state,`${app}.cloudflare`)
   if (action==='check') {
     console.log(`${app}: правила ${current.includes('<!-- VibeKit:start -->')?'✓':'—'}, MCP ${mcp.stdout?.includes(endpoint)?'✓':'не подтверждён'}, навыков ${names.filter(owned).length}/${names.length}`)
@@ -70,11 +71,17 @@ for (const [app,config,dir,rule] of agents) {
     save(file,`${clean}${clean && !clean.endsWith('\n')?'\n':''}<!-- VibeKit:start -->\n${rules}\n<!-- VibeKit:end -->`)
     if (mcp.error || mcp.status!==0) {
       const args=app==='claude'?['mcp','add','--scope','user','--transport','http','cloudflare',endpoint]:['mcp','add','cloudflare','--url',endpoint]
-      if (mcp.error || run(app,args).status!==0) console.warn(`${app}: MCP не установлен. Повторите START.cmd после установки CLI.`)
+      if (mcp.error || run(app,args).status!==0) {
+        extras=false
+        console.warn(`${app}: MCP не подтверждён. Повторите START.cmd после установки CLI.`)
+      }
       else save(flag,endpoint)
     } else if (!mcp.stdout.includes(endpoint)) console.warn(`${app}: сохранён имеющийся MCP cloudflare, проверьте адрес.`)
     const rtk=run('rtk',app==='codex'?['init','-g','--codex']:['init','-g','--auto-patch'])
-    if (rtk.status!==0) console.warn(`RTK для ${app}: не настроен. Проверьте rtk init --help.`)
+    if (rtk.status!==0) {
+      extras=false
+      console.warn(`RTK для ${app}: не настроен. Проверьте rtk init --help.`)
+    }
   } else {
     if (current!==clean) save(file,clean)
     if (existsSync(flag) && mcp.stdout?.includes(endpoint)) {
@@ -83,6 +90,6 @@ for (const [app,config,dir,rule] of agents) {
       else console.warn(`Проверьте ${app} mcp list`)
     }
   }
-  console.log(`${app}: ${action} ✓`)
+  console.log(`${app}: ${action} ${extras?'✓':'— навыки установлены, проверьте предупреждения'}`)
 }
 if(action!=='check') console.log('Резервная папка:',backup)

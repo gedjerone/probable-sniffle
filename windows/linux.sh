@@ -17,7 +17,7 @@ fi
 if [[ $1 == install && ! -f /var/lib/vibekit-installed ]]; then
     export DEBIAN_FRONTEND=noninteractive
     apt-get update
-    apt-get install -y ca-certificates curl openssh-server
+    apt-get install -y ca-certificates curl openssh-server procps
     ssh-keygen -A
     printf 'PasswordAuthentication no\nPermitRootLogin prohibit-password\n' > /etc/ssh/sshd_config.d/00-vibekit.conf
     systemctl enable --now ssh
@@ -31,7 +31,7 @@ services:
       - "127.0.0.1:6001:6001"
       - "127.0.0.1:6002:6002"
 YAML
-    curl --proto '=https' -fsSL --retry 3 https://cdn.coollabs.io/coolify/install.sh -o /root/coolify-install.sh
+    curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 https://cdn.coollabs.io/coolify/install.sh -o /root/coolify-install.sh
     bash /root/coolify-install.sh
     docker inspect coolify >/dev/null
     touch /var/lib/vibekit-installed
@@ -42,4 +42,4 @@ if ! docker ps --format '{{.Names}}' | grep -x coolify >/dev/null; then
     docker compose --env-file .env -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.custom.yml up -d
 fi
 docker port coolify 8080/tcp | grep -Fx '127.0.0.1:8000'
-curl --retry 20 --retry-delay 3 --retry-connrefused --max-time 8 -fsS http://127.0.0.1:8000/ -o /dev/null
+curl --retry 20 --retry-delay 3 --retry-all-errors --max-time 8 -fsS http://127.0.0.1:8000/ -o /dev/null
